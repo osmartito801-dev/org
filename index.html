@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tito - Pollos al Spiedo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+          <img src="img/logo.jpeg" alt="Logo de Pollos Tito">
+          <h1>Pollos al Spiedo Tito</h1>
+        </div>
+      
+        <nav>
+          <ul>
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#productos">Menú</a></li>
+            <li><a href="#pedido">Pedido</a></li>
+          </ul>
+        </nav>
+    </header>  
+  <section class="hero" id="hero">
+    <h2>¡El mejor sabor está en Tito!</h2>
+    <p>Pollos jugosos, crocantes y al punto. Hechos con amor desde 2010.</p>
+  </section>
+
+  <section class="productos" id="productos">
+    <h2>Nuestro Menú</h2>
+    <div class="grid">
+      <div class="producto">
+        <img src="img/pollos1.jpg" alt="Pollo al spiedo">
+        <h3>Pollo al Spiedo</h3>
+        <p>Clásico y delicioso. Ideal para compartir.</p>
+        <p> 15 Bs.</p>
+        
+      </div>
+
+      <div class="producto">
+        <img src="img/pollos2.jpg" alt="Combo Familiar">
+        <h3>Combo Familiar</h3>
+        <p>Pollo Entero + papas + fideo + arroz</p>
+        <p> 95 Bs.</p>
+        
+      </div>
+
+      <div class="producto">
+        <img src="img/bebidas.jpg" alt="Bebidas frías">
+        <h3>Bebidas frías</h3>
+        <p>Refrescos, Cocacola, Fanta, Sprit y jugos naturales.</p>
+        <p> 14 Bs.</p>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido">
+    <h2>Haz tu Pedido</h2>
+    <form id="form-pedido">
+      <input type="text" id="nombre" placeholder="Tu nombre" required>
+      <input type="tel" id="telefono" placeholder="Tu teléfono" required>
+      <textarea id="pedido-texto" rows="4" placeholder="Escribe tu pedido..." required></textarea>
+      <button type="submit" class="enviar">Enviar Pedido</button>
+    </form>
+  </section>
+  
+  <script>
+    // --- Script para enviar pedido a WhatsApp ---
+    document.getElementById('form-pedido').addEventListener('submit', function(e) {
+      e.preventDefault();
+  
+      // Obtener los datos del formulario
+      let nombre = document.getElementById('nombre').value.trim();
+      let telefono = document.getElementById('telefono').value.trim();
+      let pedido = document.getElementById('pedido-texto').value.trim();
+  
+      // Validar campos
+      if (!nombre || !telefono || !pedido) {
+        alert("Por favor completa todos los campos antes de enviar.");
+        return;
+      }
+  
+      // ✅ Cambia este número por TU número de WhatsApp
+      let numeroWhatsApp = "59174207401"; // Ejemplo para Bolivia (591 + número)
+  
+      // Crear mensaje formateado
+      let mensaje = `👋 *Nuevo Pedido desde la Web Tito*%0A
+  🧍 Nombre: ${nombre}%0A
+  📞 Teléfono: ${telefono}%0A
+  🍗 Pedido: ${pedido}`;
+  
+      // Crear enlace de WhatsApp
+      let url = `https://wa.me/${numeroWhatsApp}?text=${mensaje}`;
+  
+      // Abrir WhatsApp en nueva pestaña
+      window.open(url, '_blank');
+    });
+  </script>
+  
+
+  <footer>
+    <p>© 2025 Pollos Tito | Síguenos:</p>
+    <div class="redes">
+      <a href="https://www.facebook.com/TuPaginaDeFacebook" target="_blank" title="Facebook">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+      </a>
+      <a href="https://www.tiktok.com/@pollostito1?lang=es" target="_blank" title="TikTok">
+        <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok">
+      </a>
+    </div>
+  </footer>
+</body>
+</html>
